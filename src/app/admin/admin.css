@@ -1,0 +1,86 @@
+.admin-page { max-width: 1200px; margin: 0 auto; }
+.admin-heading { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-bottom: 30px; }
+.admin-heading .eyebrow { font-size: 11px; font-weight: 700; color: #477c68; margin: 0 0 9px; }
+.admin-heading h1 { font-size: 29px; line-height: 1.35; font-weight: 750; margin: 0 0 9px; }
+.admin-heading p:last-child { color: #738079; font-size: 14px; line-height: 1.7; }
+.admin-heading-icon { color: #477c68; width: 58px; height: 58px; border-radius: 8px; display: grid; place-items: center; background: #eaf3ee; flex-shrink: 0; }
+.student-metrics { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid #e0e7e2; border-bottom: 1px solid #e0e7e2; padding: 24px 0; margin-bottom: 30px; }
+.student-metrics > div { padding: 0 26px; border-right: 1px solid #e0e7e2; }
+.student-metrics > div:first-child { padding-left: 0; }
+.student-metrics > div:last-child { border: 0; }
+.student-metrics span { display: flex; align-items: center; gap: 7px; color: #7b8780; font-size: 12px; }
+.student-metrics strong { display: block; font-size: 29px; line-height: 1.4; margin-top: 10px; font-weight: 650; color: #253b31; }
+.student-metrics small { font-size: 12px; font-weight: 400; color: #8a958e; margin-left: 7px; }
+.student-metrics .pending-count { color: #b47b29; }
+.student-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px; margin-bottom: 20px; }
+.student-filters { display: flex; align-items: center; gap: 3px; background: #edf1ee; border-radius: 6px; padding: 4px; }
+.student-filters button { display: flex; align-items: center; justify-content: center; gap: 7px; min-height: 34px; padding: 5px 12px; color: #78847c; font-size: 12px; font-weight: 600; border: 0; border-radius: 4px; background: transparent; cursor: pointer; white-space: nowrap; }
+.student-filters button.selected { background: #fff; color: #255e46; box-shadow: 0 1px 3px #14362912; }
+.student-filters button > span { font-size: 10px; font-variant-numeric: tabular-nums; color: #89978f; }
+.student-search-actions { display: flex; align-items: center; gap: 8px; flex-wrap: nowrap; }
+.student-search { display: flex; align-items: center; gap: 8px; width: 236px; border: 1px solid #dce4de; background: #fff; padding: 0 11px; height: 39px; color: #8b968f; border-radius: 5px; }
+.student-search input { background: transparent; min-width: 0; width: 100%; font-size: 12px; border: 0; outline: none; color: #33463b; }
+.student-search:focus-within { outline: 2px solid #719d88; outline-offset: 2px; }
+.student-search button, .student-feedback button { background: none; padding: 3px; border: 0; color: inherit; display: grid; place-items: center; cursor: pointer; }
+.student-icon-button { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; width: 35px; height: 35px; border: 1px solid #dfe6e1; border-radius: 5px; color: #738379; background: #fff; cursor: pointer; }
+.student-icon-button:hover:not(:disabled) { color: #255e46; border-color: #a6bcad; background: #f6f9f7; }
+.student-table-scroll { width: 100%; overflow-x: auto; background: #fff; border-top: 1px solid #dce4de; border-bottom: 1px solid #dce4de; }
+.student-table { width: 100%; min-width: 740px; border-collapse: collapse; text-align: left; table-layout: fixed; }
+.student-table th { padding: 13px 17px; font-weight: 500; font-size: 11px; color: #819087; border-bottom: 1px solid #e8ede9; background: #f8faf8; }
+.student-table th:first-child { width: 32%; }
+.student-table th:nth-child(2) { width: 15%; }
+.student-table th:nth-child(3), .student-table th:nth-child(4) { width: 14%; }
+.student-table th:last-child { width: 25%; }
+.student-table td { padding: 18px 17px; border-bottom: 1px solid #edf0ed; vertical-align: middle; }
+.student-table tr:last-child td { border-bottom: 0; }
+.student-table tbody tr:hover { background: #fcfdfc; }
+.student-identity { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.student-avatar { display: grid; place-items: center; width: 36px; height: 36px; flex-shrink: 0; border-radius: 50%; background: #eff2f0; color: #61816e; font-size: 12px; font-weight: 600; }
+.student-identity > div { min-width: 0; }
+.student-identity strong { display: block; font-size: 13px; font-weight: 650; color: #34483c; overflow-wrap: anywhere; }
+.student-identity div > span { display: block; font-size: 11px; color: #8c9790; margin-top: 5px; overflow-wrap: anywhere; }
+.student-status { display: inline-flex; align-items: center; gap: 5px; border-radius: 4px; padding: 5px 7px; font-size: 10px; white-space: nowrap; font-weight: 600; }
+.student-status.status-pending { color: #9e732f; background: #fbf3e2; }
+.student-status.status-active { color: #387759; background: #ecf5ef; }
+.student-status.status-blocked { color: #9c6261; background: #f9eeee; }
+.student-date { font-size: 11px; color: #839087; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.student-actions-heading { text-align: right; }
+.student-row-actions { display: flex; align-items: center; gap: 7px; justify-content: flex-end; min-height: 35px; }
+.student-approve { display: inline-flex; align-items: center; gap: 5px; justify-content: center; height: 33px; padding: 0 12px; background: #f0f7f2; color: #3a7658; border: 1px solid #d4e5d9; border-radius: 5px; font-size: 11px; font-weight: 600; cursor: pointer; }
+.student-approve:hover:not(:disabled) { background: #e1f0e6; }
+.student-block-button:hover:not(:disabled) { color: #a75d58; border-color: #dfbab5; background: #fdf7f6; }
+.student-confirm { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; justify-content: flex-end; }
+.student-confirm > span { font-size: 10px; color: #a56c5a; }
+.student-confirm-block { display: grid; place-items: center; border: 1px solid #e4c8c3; border-radius: 5px; height: 30px; width: 30px; color: #a56355; background: #fcf1ef; cursor: pointer; }
+.student-confirm .student-icon-button { height: 30px; width: 30px; }
+.student-manager button:disabled { opacity: .5; cursor: wait; }
+.student-manager button:focus-visible { outline: 2px solid #719d88; outline-offset: 3px; }
+.student-list-footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; color: #98a198; padding: 15px 0; font-size: 11px; }
+.student-list-footer strong { color: #5e7868; font-weight: 500; }
+.student-feedback { display: flex; align-items: center; gap: 9px; margin-bottom: 17px; padding: 12px 14px; border-radius: 5px; font-size: 12px; line-height: 1.7; }
+.student-feedback > svg { flex-shrink: 0; }
+.student-feedback > span { flex: 1; }
+.feedback-error { background: #fff0ee; color: #ac5c51; }
+.feedback-success { background: #eaf5ed; color: #467a58; }
+.student-empty { border-top: 1px solid #dce4de; border-bottom: 1px solid #dce4de; min-height: 250px; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 35px 20px; color: #9caaa0; gap: 13px; text-align: center; }
+.student-empty h2 { color: #74847a; font-size: 14px; font-weight: 500; margin: 0; }
+.student-empty button { color: #3c7959; border: 0; background: none; font-size: 12px; cursor: pointer; padding: 7px; }
+.admin-spin { animation: admin-spin 1s linear infinite; }
+@keyframes admin-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .admin-spin { animation-duration: 3s; } }
+@media (max-width: 620px) {
+  .admin-heading { margin-bottom: 23px; gap: 12px; }
+  .admin-heading h1 { font-size: 25px; }
+  .admin-heading p:last-child { font-size: 12px; }
+  .admin-heading-icon { display: none; }
+  .student-metrics { padding: 19px 0; margin-bottom: 22px; }
+  .student-metrics > div { padding: 0 14px; }
+  .student-metrics strong { font-size: 24px; }
+  .student-metrics span { font-size: 11px; gap: 5px; }
+  .student-metrics span svg { display: none; }
+  .student-filters { width: 100%; justify-content: space-between; }
+  .student-filters button { padding: 5px 9px; font-size: 11px; }
+  .student-search-actions { width: 100%; }
+  .student-search { width: 100%; }
+  .student-list-footer { font-size: 10px; }
+}

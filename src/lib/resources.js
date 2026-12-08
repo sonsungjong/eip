@@ -1,251 +1,117 @@
-import fs from 'fs';
-import path from 'path';
+import fs from 'node:fs';
+import path from 'node:path';
 
-const resourcesBase = path.join(process.cwd(), 'src/app/resources');
+const resourcesBase = path.join(process.cwd(), 'src', 'app', 'resources');
 const lectureDir = path.join(resourcesBase, 'LECTURE');
-const testDir = path.join(resourcesBase, 'TEST');
-
-const categoryPrefixes = {
-    c: 'C',
-    java: 'JAVA',
-    python: 'PY',
-    sql: 'SQL'
+const quizDir = path.join(resourcesBase, 'TEST');
+const categories = {
+  c: { directory: 'C', extension: '.c', title: 'C 언어' },
+  java: { directory: 'JAVA', extension: '.java', title: 'Java' },
+  python: { directory: 'PYTHON', extension: '.py', title: 'Python' },
+  sql: { directory: 'SQL', extension: '.sql', title: 'SQL' },
 };
 
-const testExtensions = {
-    c: ['.c'],
-    java: ['.java', '.class'],
-    python: ['.py'],
-    sql: ['.sql']
-};
+function filesIn(directory) {
+  if (!fs.existsSync(directory)) return [];
+  return fs.readdirSync(directory, { withFileTypes: true })
+    .filter((entry) => entry.isFile() && !entry.name.startsWith('.'))
+    .map((entry) => entry.name);
+}
+
+function safeFilename(value) {
+  return typeof value === 'string' && value.length > 0 && value.length < 240
+    && !value.includes('..') && !/[\\/\0]/.test(value) && path.basename(value) === value;
+}
+
+function categoryDirectory(category) {
+  const config = Object.hasOwn(categories, category) ? categories[category] : null;
+  return config ? path.join(resourcesBase, config.directory) : null;
+}
+
+function examLabel(baseId) {
+  const match = baseId.match(/(\d{4})_(\d+)_(\d+)/);
+  return match ? `${match[1]}년 ${match[2]}회 ${match[3]}번` : baseId;
+}
+
+export function isPracticeCategory(category) {
+  return typeof category === 'string' && Object.hasOwn(categories, category);
+}
+
+export function getCategoryTitle(category) {
+  return isPracticeCategory(category) ? categories[category].title : '';
+}
 
 export async function getLectures() {
-    if (!fs.existsSync(lectureDir)) return [];
-
-    const files = fs.readdirSync(lectureDir);
-
-    return files
-        .filter(file => file.endsWith('.md'))
-        .map(file => {
-            let category = 'general';
-            for (const [cat, prefix] of Object.entries(categoryPrefixes)) {
-                if (file.startsWith(prefix)) {
-                    category = cat;
-                    break;
-                }
-            }
-            return {
-                slug: file,
-                title: file.replace('.md', ''),
-                category
-            };
-        });
-}
-
-export async function getTests(category) {
-    const categoryName = category.toUpperCase();
-    let categoryDir = path.join(resourcesBase, categoryName);
-
-    if (!fs.existsSync(categoryDir)) {
-        return [];
-    }
-
-    const files = fs.readdirSync(categoryDir);
-    const validExtensions = testExtensions[category] || [];
-
-    if (category === 'sql') {
-        const groups = {};
-
-        files.forEach(file => {
-            if (!file.endsWith('.sql')) return;
-
-            const nameWithoutExt = path.basename(file, '.sql');
-            const match = nameWithoutExt.match(/^(\d{2})_SQL\d+$/);
-            if (!match) return;
-
-            const groupId = `${match[1]}_SQL`;
-            if (!groups[groupId]) {
-                groups[groupId] = {
-                    slug: groupId,
-                    title: groupId,
-                    category,
-                    files: []
-                };
-            }
-            groups[groupId].files.push({ file, suffix: '' });
-        });
-
-        return Object.values(groups)
-            .sort((a, b) => a.slug.localeCompare(b.slug, undefined, { numeric: true }))
-            .map((problem, index) => ({
-                ...problem,
-                title: `SQL ${index + 1}번`
-            }));
-    }
-
-    // Group files by baseId
-    const groups = {};
-
-    files.forEach(file => {
-        if (!validExtensions.some(ext => file.endsWith(ext))) return;
-
-        const ext = path.extname(file);
-        const nameWithoutExt = path.basename(file, ext);
-
-        // Determine Base ID
-        let baseId = nameWithoutExt;
-        let suffix = "";
-
-        if (nameWithoutExt.endsWith('_g')) {
-            baseId = nameWithoutExt.slice(0, -2);
-            suffix = "_g";
-        } else if (nameWithoutExt.endsWith('_c')) {
-            baseId = nameWithoutExt.slice(0, -2);
-            suffix = "_c";
-        }
-
-        if (!groups[baseId]) {
-            // Format Title: C2025_2_12 -> 2025년 2월 12일
-            // RegEx to capture Year, Month, Day irrespective of Prefix
-            const match = baseId.match(/(\d{4})_(\d{1,2})_(\d{1,2})/);
-            let title = baseId;
-            if (match) {
-                title = `${match[1]}년 ${match[2]}월 ${match[3]}일`;
-            }
-
-            groups[baseId] = {
-                slug: baseId,
-                title: title,
-                category,
-                files: []
-            };
-        }
-        groups[baseId].files.push({ file, suffix });
-    });
-
-    // Convert groups to array
-    const problems = Object.values(groups);
-
-    // Sort problems by ID (Descending - Newest first)
-    problems.sort((a, b) => b.slug.localeCompare(a.slug));
-
-    // Assign Titles sequentially: "C언어 1번", "JAVA 1번", etc.
-    const categoryDisplay = {
-        c: 'C언어',
-        java: 'JAVA',
-        python: 'Python',
-        sql: 'SQL'
-    };
-
-    const displayPrefix = categoryDisplay[category.toLowerCase()] || category.toUpperCase();
-
-    problems.forEach((problem, index) => {
-        problem.title = `${displayPrefix} ${index + 1}번`;
-    });
-
-    return problems;
-}
-
-export async function getTestVariants(category, baseId) {
-    const categoryName = category.toUpperCase();
-    const categoryDir = path.join(resourcesBase, categoryName);
-
-    // We need to re-scan or just construct the filenames.
-    // Constructing is risky if files don't exist. Scanning is safer.
-    // But we know the patterns: [baseId]_g.[ext], [baseId]_c.[ext], [baseId].[ext]
-    // And we need the extensions.
-
-    if (!fs.existsSync(categoryDir)) return [];
-
-    const validExtensions = testExtensions[category] || [];
-    const files = fs.readdirSync(categoryDir);
-
-    if (category === 'sql') {
-        const matchedFiles = files.filter(file => {
-            if (!file.endsWith('.sql')) return false;
-
-            const nameWithoutExt = path.basename(file, '.sql');
-            if (baseId.match(/^\d{2}_SQL$/)) {
-                return nameWithoutExt.match(new RegExp(`^${baseId}\\d+$`));
-            }
-            return nameWithoutExt === baseId;
-        });
-
-        return matchedFiles
-            .sort((a, b) => a.localeCompare(b, undefined, { numeric: true }))
-            .map(file => ({
-                filename: file,
-                type: 'example',
-                content: fs.readFileSync(path.join(categoryDir, file), 'utf-8')
-            }));
-    }
-
-    // Find all files matching this baseId
-    const matchedFiles = files.filter(file => {
-        if (!validExtensions.some(ext => file.endsWith(ext))) return false;
-        const ext = path.extname(file);
-        const nameWithoutExt = path.basename(file, ext);
-
-        if (nameWithoutExt === baseId) return true;
-        if (nameWithoutExt === `${baseId}_g`) return true;
-        if (nameWithoutExt === `${baseId}_c`) return true;
-
-        return false;
-    });
-
-    // Map to variant objects
-    const variants = matchedFiles.map(file => {
-        const ext = path.extname(file);
-        const nameWithoutExt = path.basename(file, ext);
-
-        let type = 'original';
-        if (nameWithoutExt.endsWith('_g')) type = 'practice_g';
-        else if (nameWithoutExt.endsWith('_c')) type = 'practice_c';
-
-        // Load content
-        const content = fs.readFileSync(path.join(categoryDir, file), 'utf-8');
-
-        return {
-            filename: file,
-            type,
-            content
-        };
-    });
-
-    // Sort Order: _g -> _c -> original
-    const order = { 'practice_g': 0, 'practice_c': 1, 'original': 2 };
-    variants.sort((a, b) => order[a.type] - order[b.type]);
-
-    return variants;
-}
-
-export async function getResourceContent(type, slug) {
-    // Legacy support for Lecture (slug is filename)
-    if (type === 'lecture') {
-        const filePath = path.join(lectureDir, slug);
-        if (fs.existsSync(filePath)) {
-            return fs.readFileSync(filePath, 'utf-8');
-        }
-    }
-    if (type === 'quiz') {
-        const filePath = path.join(testDir, slug);
-        if (fs.existsSync(filePath)) {
-            return fs.readFileSync(filePath, 'utf-8');
-        }
-    }
-    return null;
+  return filesIn(lectureDir).filter((file) => file.endsWith('.md'))
+    .sort((a, b) => a.localeCompare(b, 'ko', { numeric: true }))
+    .map((file) => ({ slug: file, title: file.slice(0, -3), category: 'general' }));
 }
 
 export async function getQuizzes() {
-    if (!fs.existsSync(testDir)) return [];
+  return filesIn(quizDir).filter((file) => file.endsWith('.md'))
+    .sort((a, b) => a.localeCompare(b, 'ko', { numeric: true }))
+    .map((file) => ({ slug: file, title: file.slice(0, -3) }));
+}
 
-    const files = fs.readdirSync(testDir);
+export async function getTests(category) {
+  const directory = categoryDirectory(category);
+  if (!directory) return [];
+  const { extension, title } = categories[category];
+  const groups = new Map();
+  for (const file of filesIn(directory).filter((name) => name.endsWith(extension))) {
+    const stem = path.basename(file, extension);
+    const sqlMatch = category === 'sql' ? stem.match(/^(\d{2})_SQL\d+$/) : null;
+    if (category === 'sql' && !sqlMatch) continue;
+    const baseId = sqlMatch ? `${sqlMatch[1]}_SQL` : stem.replace(/_[gc]$/, '');
+    if (!groups.has(baseId)) {
+      groups.set(baseId, {
+        slug: baseId,
+        title: category === 'sql' ? `SQL 연습 ${Number(sqlMatch[1])}` : examLabel(baseId),
+        category,
+        language: title,
+        files: [],
+      });
+    }
+    groups.get(baseId).files.push({ file, suffix: stem.endsWith('_g') ? '_g' : stem.endsWith('_c') ? '_c' : '' });
+  }
+  return [...groups.values()].sort((a, b) => category === 'sql'
+    ? a.slug.localeCompare(b.slug, undefined, { numeric: true })
+    : b.slug.localeCompare(a.slug, undefined, { numeric: true }));
+}
 
-    return files
-        .filter(file => file.endsWith('.md'))
-        .sort((a, b) => a.localeCompare(b, undefined, { numeric: true }))
-        .map(file => ({
-            slug: file,
-            title: file.replace('.md', ''),
-        }));
+export async function getTestVariants(category, baseId) {
+  const directory = categoryDirectory(category);
+  if (!directory || !safeFilename(baseId) || !/^[A-Za-z0-9_]+$/.test(baseId)) return [];
+  const extension = categories[category].extension;
+  const files = filesIn(directory).filter((name) => name.endsWith(extension));
+  const matched = files.filter((file) => {
+    const stem = path.basename(file, extension);
+    if (category === 'sql') {
+      if (/^\d{2}_SQL$/.test(baseId)) return new RegExp(`^${baseId}\\d+$`).test(stem);
+      return stem === baseId;
+    }
+    return stem === baseId || stem === `${baseId}_g` || stem === `${baseId}_c`;
+  });
+  const order = { practice_g: 0, practice_c: 1, original: 2, example: 0 };
+  return matched.map((filename) => ({
+    filename,
+    type: category === 'sql' ? 'example' : filename.endsWith(`_g${extension}`) ? 'practice_g'
+      : filename.endsWith(`_c${extension}`) ? 'practice_c' : 'original',
+    content: fs.readFileSync(path.join(directory, filename), 'utf8'),
+    problemImage: getResourceImage(category, path.basename(filename, extension)),
+  })).sort((a, b) => order[a.type] - order[b.type] || a.filename.localeCompare(b.filename, undefined, { numeric: true }));
+}
+
+export function getResourceImage(category, stem) {
+  const directory = categoryDirectory(category);
+  if (!directory || !safeFilename(stem) || !/^[A-Za-z0-9_]+$/.test(stem)) return null;
+  const filename = `${stem}.png`;
+  if (!filesIn(directory).includes(filename)) return null;
+  return `data:image/png;base64,${fs.readFileSync(path.join(directory, filename)).toString('base64')}`;
+}
+
+export async function getResourceContent(type, slug) {
+  const directory = type === 'lecture' ? lectureDir : type === 'quiz' ? quizDir : null;
+  if (!directory || !safeFilename(slug) || !slug.endsWith('.md') || !filesIn(directory).includes(slug)) return null;
+  return fs.readFileSync(path.join(directory, slug), 'utf8');
 }

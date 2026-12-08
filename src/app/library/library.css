@@ -1,0 +1,39 @@
+.library-page { max-width: 1180px; margin: 0 auto; }
+.library-heading { display: flex; justify-content: space-between; align-items: center; gap: 24px; margin-bottom: 32px; }
+.library-heading .page-heading { margin: 8px 0 12px; }
+.library-heading h1.page-heading { font-size: 27px; font-weight: 700; line-height: 1.5; }
+.library-heading .muted { line-height: 1.7; }
+.library-total { display: inline-flex; align-items: center; gap: 9px; font-size: 13px; white-space: nowrap; color: #63766f; }
+.library-toolbar { display: flex; align-items: stretch; gap: 12px; }
+.library-search { display: flex; align-items: center; gap: 10px; border: 1px solid #dce5df; border-radius: 6px; padding: 0 14px; min-height: 44px; flex: 1; background: #fff; color: #819187; }
+.library-search:focus-within { border-color: #087f6d; outline: 2px solid #cce8da; outline-offset: 1px; }
+.library-search input { outline: none; border: none; background: transparent; color: #273e32; font-size: 14px; width: 100%; min-width: 0; padding: 10px 0; }
+.library-search input::placeholder { color: #92a097; }
+.library-search button { border: none; cursor: pointer; display: inline-flex; background: transparent; color: #7e8f84; padding: 5px; }
+.library-toolbar select { min-width: 160px; border: 1px solid #dce5df; border-radius: 6px; color: #52675b; background: #fff; padding: 0 12px; font-size: 13px; }
+.library-results { display: flex; align-items: center; gap: 7px; margin: 26px 0 14px; color: #728277; font-size: 13px; min-height: 32px; }
+.library-results strong { font-weight: 650; color: #087f6d; }
+.library-results .btn { margin-left: auto; font-size: 12px; }
+.library-file { gap: 18px; }
+.library-file-icon { display: inline-flex; justify-content: center; align-items: center; width: 44px; height: 48px; flex-shrink: 0; border-radius: 6px; background: #eaf4ee; color: #3b8c67; }
+.library-file-icon.format-pptx { color: #bb795d; background: #fbefe7; }
+.library-file-icon.format-pdf { color: #ae6466; background: #f9eeee; }
+.library-file-icon.format-docx { color: #6687b4; background: #eaf0f8; }
+.library-file-name { flex: 1; min-width: 0; }
+.library-file-name h2 { margin: 0; font-size: 14px; font-weight: 600; line-height: 1.7; overflow-wrap: anywhere; }
+.library-file-name p { margin: 5px 0 0; font-size: 11px; color: #829289; display: flex; gap: 14px; }
+.library-download { display: inline-flex; align-items: center; gap: 9px; flex-shrink: 0; color: #82968b; font-size: 12px; font-weight: 500; }
+.library-file:hover .library-download { color: #087f6d; }
+.library-empty { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 60px 20px; color: #94a59b; }
+.library-empty h2 { margin: 18px 0 4px; font-size: 17px; font-weight: 600; color: #516b5c; }
+.library-empty p { margin: 8px 0 24px; font-size: 13px; }
+@media (max-width: 600px) {
+  .library-heading { flex-direction: column; align-items: flex-start; gap: 16px; }
+  .library-heading h1.page-heading { font-size: 23px; }
+  .library-toolbar { flex-direction: column; }
+  .library-toolbar select { min-height: 42px; }
+  .library-file { gap: 12px; }
+  .library-file-icon { width: 36px; height: 42px; }
+  .library-download-label { display: none; }
+}
+
