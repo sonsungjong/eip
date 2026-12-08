@@ -42,7 +42,7 @@ export function validateCredentials(input, { registration = false } = {}) {
 export function validateAdminCredentials(input) {
     if (!input || typeof input !== "object" || Array.isArray(input)) throw new AuthError("관리자 정보를 확인해 주세요.");
     const username = normalizeEmail(input.username);
-    const email = normalizeEmail(input.email) || `${username}@ieum.local`;
+    const email = normalizeEmail(input.email) || `${username}@classroom.local`;
     const name = typeof input.name === "string" ? input.name.trim() : "";
     if (!USERNAME_PATTERN.test(username)) throw new AuthError("관리자 아이디는 영문 소문자로 시작하는 3~32자의 영문, 숫자, 점, 밑줄, 하이픈으로 입력해 주세요.");
     if (email.length > 254 || !EMAIL_PATTERN.test(email)) throw new AuthError("관리자 이메일을 확인해 주세요.");

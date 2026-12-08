@@ -55,7 +55,7 @@ try {
   await page.goto('/login');
   await screenshot(page, 'login-desktop');
   await page.getByRole('button', { name: '수강생 가입', exact: true }).click();
-  await page.locator('[name=name]').fill('김지민');
+  await page.locator('[name=name]').fill('테스트학생');
   await page.locator('[name=email]').fill(studentEmail);
   await page.locator('[name=password]').fill(password);
   await page.getByRole('button', { name: '가입 신청하기', exact: true }).click();
@@ -131,8 +131,8 @@ try {
   await page.getByRole('link', { name: '필기 학습' }).click();
   await expect(page.locator('h1')).toContainText('필기');
 
-  await row.getByRole('button', { name: '김지민 학생 이용 중지', exact: true }).click();
-  await row.getByRole('button', { name: '김지민 학생 이용 중지 확인', exact: true }).click();
+  await row.getByRole('button', { name: '테스트학생 학생 이용 중지', exact: true }).click();
+  await row.getByRole('button', { name: '테스트학생 학생 이용 중지 확인', exact: true }).click();
   await expect(row).toContainText('이용 중지');
   await page.goto('/');
   await expect(page).toHaveURL(`${baseURL}/login`);

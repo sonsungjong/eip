@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
+import TextbookInfo from '@/components/TextbookInfo';
 import {
   ArrowUpRight,
   BookOpen,
@@ -175,11 +176,14 @@ export default function CourseOutline({ track, progress }) {
           </div>
           <div className="progress-track"><span style={{ width: `${completionPercentage}%` }} /></div>
           <dl>
-            <div><dt>담당 선생님</dt><dd>손성종</dd></div>
+            <div><dt>시험 문항</dt><dd>{track.examQuestionCount}문항</dd></div>
+            <div><dt>시험 시간</dt><dd>{track.examDuration}</dd></div>
+            <div><dt>수업 담당</dt><dd>담당 강사</dd></div>
             <div><dt>수업</dt><dd>주말 · 회당 4시간</dd></div>
             <div><dt>학습자료</dt><dd>{track.available ? '열람 가능' : '등록 예정'}</dd></div>
           </dl>
         </div>
+        <TextbookInfo textbook={track.textbook} />
         <div className="schedule-note">
           <strong>수업 일정 안내</strong>
           <p>{track.scheduleNote}</p>

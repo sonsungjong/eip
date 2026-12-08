@@ -6,7 +6,7 @@ import './admin.css';
 
 export const dynamic = 'force-dynamic';
 
-export const metadata = { title: '학생 관리 | 이음 학습실' };
+export const metadata = { title: '학생 관리 | 정처기 학습실' };
 
 export default async function AdminPage() {
   const user = await requireAdmin();

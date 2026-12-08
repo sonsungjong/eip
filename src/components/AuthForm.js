@@ -25,15 +25,15 @@ export default function AuthForm({ configured, unavailable }) {
   function switchMode(value) { setMode(value); setError(''); setSuccess(false); }
   return <main className="auth-page">
     <section className="auth-story">
-      <img className="auth-image" src="/images/written-library.jpg" alt="학습을 위한 도서관" /><div className="auth-shade" />
-      <a className="brand auth-brand" href="/login"><span className="brand-mark"><BookOpen size={25} /></span><span>이음<span className="brand-sub">정보처리기사 학습실</span></span></a>
-      <div className="auth-story-copy"><span className="auth-year">2027 INFORMATION PROCESSING ENGINEER</span><h1>배운 것들이 연결되면,<br />합격이 가까워집니다.</h1><p>손성종 선생님과 함께하는<br />정보처리기사 필기 & 실기 학습 과정</p><div className="auth-tags"><span><Check size={15} />핵심 개념</span><span><Check size={15} />프로그래밍 실습</span><span><Check size={15} />기출 문제</span></div></div>
-      <div className="auth-story-bottom"><span>작은 이해가 모여, 큰 자신감으로.</span><span>IEUM CLASSROOM</span></div>
+      <img className="auth-image" src="/images/practical-pbt.png" alt="볼펜으로 시험지에 답안을 작성하는 수험생" /><div className="auth-shade" />
+      <a className="brand auth-brand" href="/login"><span className="brand-mark"><BookOpen size={25} /></span><span>정처기<span className="brand-sub">정보처리기사 학습실</span></span></a>
+      <div className="auth-story-copy"><span className="auth-year">2027 INFORMATION PROCESSING ENGINEER</span><h1>배운 것들이 연결되면,<br />합격이 가까워집니다.</h1><p>필기부터 실기까지 함께하는<br />정보처리기사 필기 & 실기 학습 과정</p><div className="auth-tags"><span><Check size={15} />핵심 개념</span><span><Check size={15} />프로그래밍 실습</span><span><Check size={15} />기출 문제</span></div></div>
+      <div className="auth-story-bottom"><span>작은 이해가 모여, 큰 자신감으로.</span><span>EIP CLASSROOM</span></div>
     </section>
     <section className="auth-form-side">
       <div className="auth-top-label"><span className="status-dot" />수강생 전용 학습 공간</div>
       <div className="auth-form-container">
-        <div className="eyebrow">WELCOME TO IEUM</div>
+        <div className="eyebrow">WELCOME TO CLASSROOM</div>
         <h2>{success ? '가입 신청이 완료됐어요.' : mode === 'login' ? '다시 만나 반가워요.' : '함께 공부할 준비가 됐나요?'}</h2>
         <p className="auth-subtitle">{success ? '선생님이 수강생 정보를 확인하고 승인하면 로그인할 수 있습니다.' : mode === 'login' ? '나의 학습을 이어갈 시간이에요.' : '수강생 정보를 입력하고 가입을 신청해 주세요.'}</p>
         {success ? <div className="signup-success"><CheckCircle2 size={46} /><strong>선생님의 승인을 기다리고 있어요.</strong><p>승인 전에는 학습 자료에 접근할 수 없습니다.</p><button className="btn btn-primary" onClick={() => switchMode('login')}>로그인으로 돌아가기<ArrowRight size={17} /></button></div> : <>
@@ -48,9 +48,9 @@ export default function AuthForm({ configured, unavailable }) {
           </form>
           <div className="auth-approval"><ShieldCheck size={18} /><span>선생님이 승인한 수강생만 이용할 수 있어요.</span></div>
         </>}
-        <div className="auth-help">계정 이용에 어려움이 있나요?<span>손성종 선생님께 문의해 주세요.</span></div>
+        <div className="auth-help">계정 이용에 어려움이 있나요?<span>담당 강사에게 문의해 주세요.</span></div>
       </div>
-      <footer className="auth-footer">© {new Date().getFullYear()} 이음 학습실. 함께 배우고 성장하는 공간.</footer>
+      <footer className="auth-footer">© {new Date().getFullYear()} 정처기 학습실. 함께 배우고 성장하는 공간.</footer>
     </section>
   </main>;
 }

@@ -17,7 +17,7 @@ test("admin username login does not loosen student registration", () => {
     assert.throws(() => validateCredentials({ email: "admin' OR 1=1", password: "1234" }), AuthError);
     const admin = validateAdminCredentials({ username: "ADMIN", name: "관리자", password: "1234" });
     assert.equal(admin.username, "admin");
-    assert.equal(admin.email, "admin@ieum.local");
+    assert.equal(admin.email, "admin@classroom.local");
     assert.throws(() => validateAdminCredentials({ username: "admin", name: "관리자", password: "123" }), AuthError);
     assert.equal(publicUser({ id: "admin-id", username: "admin", role: "admin" }).username, "admin");
 });
