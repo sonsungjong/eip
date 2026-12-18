@@ -112,6 +112,9 @@ export function getResourceImage(category, stem) {
 
 export async function getResourceContent(type, slug) {
   const directory = type === 'lecture' ? lectureDir : type === 'quiz' ? quizDir : null;
-  if (!directory || !safeFilename(slug) || !slug.endsWith('.md') || !filesIn(directory).includes(slug)) return null;
-  return fs.readFileSync(path.join(directory, slug), 'utf8');
+  if (!directory || typeof slug !== 'string' || !slug.endsWith('.md')) return null;
+  // App Router can pass an encoded slug. Only open a filename from the directory listing.
+  const filename = filesIn(directory).find((name) => name === slug || encodeURIComponent(name) === slug);
+  if (!safeFilename(filename)) return null;
+  return fs.readFileSync(path.join(directory, filename), 'utf8');
 }

@@ -96,6 +96,11 @@ try {
   await expect(page.locator('#practical-01').getByRole('button', { name: '학습 완료 취소', exact: true })).toBeVisible();
   assert.ok((await (await student.request.get('/api/progress')).json()).items.some(i => i.resourceId === 'practical-01' && i.completed));
   await screenshot(page, 'practical-desktop');
+  await page.locator('#practical-01').getByRole('link', { name: '요구사항 확인' }).click();
+  await expect(page.locator('.learning-article')).toContainText('요구사항 확인');
+  await page.goto('/quizzes');
+  await page.locator('.resource-row').filter({ hasText: '요구사항 확인' }).click();
+  await expect(page.locator('.learning-article')).toContainText('요구사항 확인');
   await page.goto('/courses/written');
   await expect(page.locator('h1')).toContainText('필기');
   await expect(page.getByText('학습자료 준비 중').first()).toBeHidden();
