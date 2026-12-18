@@ -35,6 +35,16 @@ async function login(page, email, secret = password) {
   await expect(page.locator('.course-card')).toHaveCount(2);
 }
 
+async function checkArticleTables(page) {
+  const tables = page.locator('.learning-article table:visible');
+  await expect(tables.first()).toBeVisible();
+  const gaps = await tables.evaluateAll(items => items.map(table =>
+    table.parentElement.getBoundingClientRect().right - table.rows[0].getBoundingClientRect().right
+  ));
+  assert.ok(gaps.every(gap => gap <= 1), 'Table rows must fill the available width');
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+}
+
 try {
   await pool.query(`INSERT INTO eip.users(id,name,email,password_hash,role,status,approved_at) VALUES($1,$2,$3,$4,'admin','active',now())`, [adminId, '검증관리자', adminEmail, await hashPassword(password)]);
   browser = await chromium.launch({ channel: 'msedge', headless: true });
@@ -98,9 +108,14 @@ try {
   await screenshot(page, 'practical-desktop');
   await page.locator('#practical-01').getByRole('link', { name: '요구사항 확인' }).click();
   await expect(page.locator('.learning-article')).toContainText('요구사항 확인');
+  await checkArticleTables(page);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await checkArticleTables(page);
+  await page.setViewportSize({ width: 1440, height: 1000 });
   await page.goto('/quizzes');
   await page.locator('.resource-row').filter({ hasText: '요구사항 확인' }).click();
   await expect(page.locator('.learning-article')).toContainText('요구사항 확인');
+  await checkArticleTables(page);
   await page.goto('/courses/written');
   await expect(page.locator('h1')).toContainText('필기');
   await expect(page.getByText('학습자료 준비 중').first()).toBeHidden();

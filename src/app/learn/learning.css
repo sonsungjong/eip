@@ -21,8 +21,9 @@
 .learning-article ul, .learning-article ol { padding-left: 24px; margin: 14px 0; list-style: revert; }
 .learning-article li { margin: 7px 0; }
 .learning-article a { color: #087f6d; text-decoration: underline; text-underline-offset: 3px; }
-.learning-article table { width: 100%; border-collapse: collapse; margin: 22px 0; background: white; font-size: 13px; display: block; overflow-x: auto; }
-.learning-article th, .learning-article td { border: 1px solid #dde5e2; padding: 10px 14px; min-width: 100px; text-align: left; }
+.learning-table-scroll { max-width: 100%; margin: 22px 0; overflow-x: auto; }
+.learning-article table { width: 100%; border-collapse: collapse; background: white; font-size: 13px; }
+.learning-article th, .learning-article td { border: 1px solid #dde5e2; padding: 10px 14px; min-width: 100px; text-align: left; word-break: keep-all; }
 .learning-article th { background: #edf3f0; color: #34574d; font-weight: 650; }
 .learning-article hr { border: 0; border-top: 1px solid #e0e7e3; margin: 28px 0; }
 .learning-article blockquote { margin: 20px 0; border-left: 3px solid #9fc2b5; padding: 2px 20px; color: #52665d; background: #edf5f0; }
