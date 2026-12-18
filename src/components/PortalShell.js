@@ -15,7 +15,11 @@ const navigation = [
 ];
 const searchItems = [
   ...tracks.map(t => ({ title: `정보처리기사 ${t.title}`, meta: '학습 과정', href: `/courses/${t.id}` })),
-  ...tracks.flatMap(t => t.sessions.map(s => ({ title: s.title, meta: `${t.title} ${s.day}일차`, href: `/courses/${t.id}#${s.id}` }))),
+  ...tracks.flatMap(t => (t.chapters ?? t.sessions).map(s => ({
+    title: s.title,
+    meta: t.chapters ? `${t.title} 챕터 ${s.number}` : `${t.title} ${s.day}일차`,
+    href: `/courses/${t.id}#${s.id}`,
+  }))),
   { title: '강의자료', meta: '실기 핵심 이론', href: '/lectures' },
   { title: '과목별 문제풀이', meta: '실기 문제', href: '/quizzes' },
   ...['c', 'java', 'python', 'sql'].map(c => ({ title: c === 'c' ? 'C언어' : c.toUpperCase(), meta: '프로그래밍 연습', href: `/learn/${c}` })),

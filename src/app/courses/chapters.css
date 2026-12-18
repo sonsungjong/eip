@@ -1,0 +1,100 @@
+.written-outline .content-tabs {
+  margin-bottom: 12px;
+}
+.written-outline .content-tabs button {
+  font-size: 14px;
+  color: #61746c;
+}
+.written-outline .content-tabs button.active {
+  color: var(--green-dark);
+}
+.chapter-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.chapter-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border-bottom: 1px solid #dde6e2;
+  scroll-margin-top: 100px;
+}
+.chapter-row.available {
+  background: #fff;
+  border-color: #d1e2db;
+}
+.chapter-row:target, .chapter-row.available:has(a:hover) {
+  background: #ecf6f1;
+}
+.chapter-name {
+  display: flex;
+  align-items: center;
+  min-height: 64px;
+  min-width: 0;
+  flex: 1;
+  gap: 16px;
+  padding: 12px 16px;
+}
+.chapter-name strong {
+  font-size: 15px;
+  font-weight: 550;
+  line-height: 1.55;
+  color: #4d615a;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.chapter-number {
+  flex: none;
+  width: 32px;
+  text-align: center;
+  font-size: 15px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  color: #667971;
+}
+.available .chapter-number, .available .chapter-name svg {
+  color: var(--green);
+}
+.available .chapter-name strong {
+  color: var(--green-dark);
+  font-weight: 700;
+}
+.chapter-name svg {
+  margin-left: auto;
+}
+.chapter-pending, .chapter-check {
+  display: grid;
+  place-items: center;
+  width: 60px;
+  margin-right: 12px;
+  flex: none;
+  color: #697a73;
+  font-size: 12px;
+}
+.chapter-check {
+  height: 44px;
+  border-left: 1px solid var(--line);
+}
+.chapter-check:hover, .chapter-check[aria-pressed=true] {
+  color: var(--green);
+  background: #edf7f1;
+}
+.written-reader .learning-article h4, .written-reader .learning-article h5 {
+  margin: 22px 0 10px;
+  font-weight: 650;
+  color: #284940;
+}
+.written-reader .learning-article h4 { font-size: 16px; }
+.written-reader .learning-article td { vertical-align: top; }
+.written-reader .reader-topbar { flex-wrap: wrap; }
+.written-reader .reader-topbar .badge { color: #416252; font-size: 12px; }
+@media (max-width: 800px) {
+  .written-outline .course-detail-aside { grid-row: auto; }
+}
+@media (max-width: 600px) {
+  .chapter-name { min-height: 58px; gap: 9px; padding: 10px 7px; }
+  .chapter-name strong, .chapter-number { font-size: 14px; }
+  .chapter-pending, .chapter-check { width: 50px; margin-right: 5px; }
+  .written-outline .content-tabs button { padding-bottom: 12px; }
+}

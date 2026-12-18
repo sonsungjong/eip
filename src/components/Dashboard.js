@@ -7,10 +7,11 @@ import ExamSchedule from '@/components/ExamSchedule';
 
 export function CourseCard({ track, completed = 0 }) {
   const practical = track.id === 'practical';
-  const percent = Math.min(100, Math.round(completed / track.sessionCount * 100));
+  const unitCount = (track.chapters ?? track.sessions).length;
+  const percent = Math.min(100, Math.round(completed / unitCount * 100));
   return <Link href={`/courses/${track.id}`} className={`course-card ${practical ? 'practical' : 'written'}`}>
     <div className="course-cover"><img src={track.coverImage} alt={track.coverAlt}/><span className="cover-badge"><span/>{track.examType} · {practical ? '지필 시험' : '컴퓨터 기반 시험'}</span><span className="cover-label">{track.englishTitle}</span></div>
-    <div className="course-body"><div className="course-kicker">정보처리기사 자격증 과정</div><div className="course-title"><h3>정보처리기사 {track.title}</h3><span className="course-arrow"><ArrowUpRight size={21}/></span></div><p>{track.subtitle}</p><div className="course-meta"><span><Layers3 size={15}/>{track.sessionCount}개 차시</span><span><Clock3 size={15}/>{practical ? '상세 계획 48시간' : '40시간'}</span><span><GraduationCap size={16}/>{curriculumSource.instructor}</span></div><ExamFacts track={track}/><TextbookInfo textbook={track.textbook} compact/><div className="course-progress"><div><span>{track.available ? '나의 학습 진도' : '커리큘럼 먼저 살펴보기'}</span><strong>{track.available ? `${percent}%` : '준비 중'}</strong></div><div className="progress-track"><span style={{width:`${percent}%`}}/></div></div><div className="course-cta">{practical ? '실기 학습하기' : '필기 과정 살펴보기'}<ArrowRight size={17}/></div></div>
+    <div className="course-body"><div className="course-kicker">정보처리기사 자격증 과정</div><div className="course-title"><h3>정보처리기사 {track.title}</h3><span className="course-arrow"><ArrowUpRight size={21}/></span></div><p>{track.subtitle}</p><div className="course-meta"><span><Layers3 size={15}/>{practical ? `${unitCount}개 차시` : `${unitCount}개 챕터`}</span><span><Clock3 size={15}/>{practical ? '상세 계획 48시간' : '40시간'}</span><span><GraduationCap size={16}/>{curriculumSource.instructor}</span></div><ExamFacts track={track}/><TextbookInfo textbook={track.textbook} compact/><div className="course-progress"><div><span>{track.available ? '나의 학습 진도' : '커리큘럼 먼저 살펴보기'}</span><strong>{track.available ? `${percent}%` : '준비 중'}</strong></div><div className="progress-track"><span style={{width:`${percent}%`}}/></div></div><div className="course-cta">{track.title} 학습하기<ArrowRight size={17}/></div></div>
   </Link>;
 }
 
@@ -21,7 +22,9 @@ export default function Dashboard({ progress = [] }) {
   return <>
     <section className="course-selection" aria-labelledby="course-choice-heading">
       <div className="section-heading"><h1 id="course-choice-heading">필기·실기 선택</h1><Link href="/curriculum" className="text-link">전체 커리큘럼<ArrowUpRight size={15}/></Link></div>
-      <div className="course-grid">{tracks.map(track=><CourseCard key={track.id} track={track} completed={track.id==='practical'?done:0}/>)}</div>
+      <div className="course-grid">{tracks.map(track => (
+        <CourseCard key={track.id} track={track} completed={(track.chapters ?? track.sessions).filter(unit => completed.has(unit.id)).length} />
+      ))}</div>
     </section>
     <ExamSchedule/>
     <div className="dashboard-grid"><div className="dashboard-primary">

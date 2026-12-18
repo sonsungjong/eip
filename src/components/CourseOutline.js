@@ -8,11 +8,55 @@ import {
   ArrowUpRight,
   BookOpen,
   Check,
+  CheckCircle2,
   ChevronDown,
+  ChevronRight,
+  Circle,
   Clock3,
   FileText,
   LoaderCircle,
 } from 'lucide-react';
+
+function ChapterList({ chapters, completed, busy, toggle }) {
+  return (
+    <ol className="chapter-list" start={0} aria-label="필기 챕터">
+      {chapters.map(({ id, number, title, href }) => {
+        const done = completed.has(id);
+        const label = <><span className="chapter-number">{number}</span> <strong>{title}</strong></>;
+        const action = done ? '학습 완료 취소' : '학습 완료';
+        return (
+          <li key={id} id={id} className={href ? 'chapter-row available' : 'chapter-row'}>
+            {href ? (
+              <>
+                <Link className="chapter-name" href={href}>
+                  {label}
+                  <ChevronRight size={18} aria-hidden="true" />
+                </Link>
+                <button
+                  type="button"
+                  className="chapter-check"
+                  title={action}
+                  aria-label={`${title} ${action}`}
+                  aria-pressed={done}
+                  disabled={busy !== null}
+                  onClick={() => toggle(id)}
+                >
+                  {busy === id ? <LoaderCircle className="spin" size={18} /> :
+                    done ? <CheckCircle2 size={19} /> : <Circle size={19} />}
+                </button>
+              </>
+            ) : (
+              <>
+                <span className="chapter-name">{label}</span>
+                <span className="chapter-pending">준비 중</span>
+              </>
+            )}
+          </li>
+        );
+      })}
+    </ol>
+  );
+}
 
 export default function CourseOutline({ track, progress }) {
   const [tab, setTab] = useState('curriculum');
@@ -66,11 +110,12 @@ export default function CourseOutline({ track, progress }) {
     }
   }
 
-  const done = track.sessions.filter((session) => completed.has(session.id)).length;
-  const completionPercentage = (done / track.sessionCount) * 100;
+  const units = track.chapters ?? track.sessions;
+  const done = units.filter((unit) => completed.has(unit.id)).length;
+  const completionPercentage = (done / units.length) * 100;
 
   return (
-    <div className="course-detail-grid">
+    <div className={track.chapters ? 'course-detail-grid written-outline' : 'course-detail-grid'}>
       <section>
         <div className="content-tabs" role="group" aria-label="과정 보기">
           <button
@@ -79,7 +124,7 @@ export default function CourseOutline({ track, progress }) {
             className={tab === 'curriculum' ? 'active' : ''}
             onClick={() => setTab('curriculum')}
           >
-            차시별 커리큘럼<span>{track.sessionCount}</span>
+            {track.chapters ? '커리큘럼' : <>차시별 커리큘럼<span>{track.sessionCount}</span></>}
           </button>
           <button
             type="button"
@@ -93,7 +138,10 @@ export default function CourseOutline({ track, progress }) {
 
         {error && <p role="alert" className="form-message error">{error}</p>}
 
-        {tab === 'curriculum' ? (
+        {tab === 'curriculum' && track.chapters && (
+          <ChapterList chapters={track.chapters} completed={completed} busy={busy} toggle={toggle} />
+        )}
+        {tab === 'curriculum' && !track.chapters && (
           <div className="session-list">
             {track.sessions.map((session) => (
               <details className="session-item" id={session.id} key={session.id}>
@@ -140,7 +188,8 @@ export default function CourseOutline({ track, progress }) {
               </details>
             ))}
           </div>
-        ) : (
+        )}
+        {tab === 'materials' && (
           <div className="track-sections">
             {track.sections.map((section) => (
               <section key={section.id}>
@@ -169,9 +218,9 @@ export default function CourseOutline({ track, progress }) {
         <div className="course-summary">
           <BookOpen size={24} />
           <h2>나의 {track.title} 학습</h2>
-          <p>한 차시씩, 나의 속도로 완성해요.</p>
+          <p>{track.chapters ? '챕터별 학습 진도' : '한 차시씩, 나의 속도로 완성해요.'}</p>
           <div className="summary-progress">
-            <strong>{done}<span> / {track.sessionCount} 차시</span></strong>
+            <strong>{done}<span> / {units.length} {track.chapters ? '챕터' : '차시'}</span></strong>
             <span>{Math.round(completionPercentage)}%</span>
           </div>
           <div className="progress-track"><span style={{ width: `${completionPercentage}%` }} /></div>
