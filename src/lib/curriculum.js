@@ -12,6 +12,15 @@ const practice = (language, title) => ({
   href: `/learn/${language}`,
 });
 
+const orientationFile = '2027년 정보처리기사 OT.pptx';
+const orientation = {
+  id: 'orientation',
+  title: 'OT',
+  type: 'download',
+  filename: orientationFile,
+  href: `/api/downloads/${encodeURIComponent(orientationFile)}`,
+};
+
 const lectures = {
   requirements: lecture('01', '요구사항 확인'),
   database: lecture('02', '데이터 입출력 구현'),
@@ -61,7 +70,7 @@ export const curriculumSource = {
 
 // Chapter numbers are stable links and progress keys, independent of the class schedule.
 const writtenChapters = [
-  ['00', 'OT', 'software'],
+  ['00', orientation.title, 'software', orientation],
   ['01', '요구사항 확인', 'software'],
   ['02', '화면 설계', 'software'],
   ['03', '애플리케이션 설계', 'software'],
@@ -86,12 +95,13 @@ const writtenChapters = [
   ['22', '2024년 기출 풀이 및 해설', 'past-exams'],
   ['23', '2023년 기출 풀이 및 해설', 'past-exams'],
   ['24', '전체 복습과 시험 준비', 'past-exams'],
-].map(([number, title, section]) => ({
+].map(([number, title, section, resource]) => ({
+  ...resource,
   id: `written-chapter-${number}`,
   number,
   title,
   section,
-  filename: `${title.replaceAll(' ', '_')}.md`,
+  filename: resource?.filename ?? `${title.replaceAll(' ', '_')}.md`,
 }));
 
 export const writtenTrack = {
@@ -172,7 +182,7 @@ export const practicalTrack = {
     { id: 'quizzes', title: '과목별 문제풀이', description: '단답형·서술형 문제로 핵심 개념 복습', available: true, resources: [{ id: 'quizzes', type: 'quiz', title: '과목별 문제풀이', href: '/quizzes' }] },
   ],
   sessions: [
-    session('practical', 1, '요구사항 확인', ['실기 시험 소개', '자기 진단 테스트', '요구사항 확인', '데이터 입출력 구현'], [lectures.requirements, lectures.database]),
+    session('practical', 1, 'OT 및 요구사항 확인', ['실기 시험 소개', '자기 진단 테스트', '요구사항 확인', '데이터 입출력 구현'], [orientation, lectures.requirements, lectures.database]),
     session('practical', 2, '소프트웨어 개발', ['복습 쪽지 시험', '통합 구현', '서버 프로그램 구현', '인터페이스 구현'], [lectures.integration, lectures.server, lectures.interfaces]),
     session('practical', 3, '소프트웨어 개발', ['복습 쪽지 시험', '화면 설계', '애플리케이션 테스트 관리', '구현 파트 복습'], [lectures.screen, lectures.testing]),
     session('practical', 4, 'SQL', ['SQL 응용', 'SQL 실습'], [lectures.sql, exercises.sql]),

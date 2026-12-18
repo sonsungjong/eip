@@ -102,6 +102,9 @@ try {
 
   await page.goto('/courses/practical#practical-01');
   await expect(page.locator('#practical-01')).toHaveAttribute('open', '');
+  const orientation = page.locator('#practical-01 a[download]');
+  await expect(orientation).toBeVisible();
+  const orientationHref = await orientation.getAttribute('href');
   await page.locator('#practical-01').getByRole('button', { name: '차시 학습 완료', exact: true }).click();
   await expect(page.locator('#practical-01').getByRole('button', { name: '학습 완료 취소', exact: true })).toBeVisible();
   assert.ok((await (await student.request.get('/api/progress')).json()).items.some(i => i.resourceId === 'practical-01' && i.completed));
@@ -120,7 +123,14 @@ try {
   await expect(page.locator('h1')).toContainText('필기');
   const curriculumTab = page.getByRole('button', { name: '커리큘럼', exact: true });
   await expect(curriculumTab).toHaveAttribute('aria-pressed', 'true');
-  await expect(page.locator('.chapter-name').nth(0)).toHaveText('00 OT');
+  const writtenOT = page.locator('#written-chapter-00 a[download]');
+  await expect(writtenOT).toHaveText(/00\s*OT\s*PPTX/);
+  await expect(writtenOT).toHaveAttribute('href', orientationHref);
+  const downloaded = page.waitForEvent('download');
+  await writtenOT.click();
+  const pptx = await downloaded;
+  assert.equal(await pptx.failure(), null);
+  assert.equal(pptx.suggestedFilename(), await writtenOT.getAttribute('download'));
   await expect(page.locator('.chapter-name').nth(1)).toHaveText('01 요구사항 확인');
   await expect(page.locator('.chapter-name').nth(2)).toHaveText('02 화면 설계');
   await expect(page.locator('.session-item')).toHaveCount(0);

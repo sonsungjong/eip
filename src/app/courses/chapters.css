@@ -63,6 +63,21 @@
 .chapter-name svg {
   margin-left: auto;
 }
+.course-download {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-left: auto;
+  color: var(--green-dark);
+  font-size: 12px;
+  font-weight: 600;
+}
+.session-resources a[download] {
+  background: var(--mint);
+  color: var(--green-dark);
+  font-size: 12px;
+  font-weight: 600;
+}
 .chapter-pending, .chapter-check {
   display: grid;
   place-items: center;

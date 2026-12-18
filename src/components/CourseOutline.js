@@ -13,14 +13,34 @@ import {
   ChevronRight,
   Circle,
   Clock3,
+  Download,
   FileText,
   LoaderCircle,
+  Presentation,
 } from 'lucide-react';
+
+function ResourceLink({ resource, className, children, chapter = false }) {
+  if (resource.type === 'download') {
+    return (
+      <a className={className} href={resource.href} download={resource.filename} title={`${resource.filename} 다운로드`}>
+        {children}
+        <span className="course-download">{resource.filename.split('.').at(-1).toUpperCase()} <Download size={16} aria-hidden="true" /></span>
+      </a>
+    );
+  }
+  return (
+    <Link className={className} href={resource.href}>
+      {children}
+      {chapter ? <ChevronRight size={18} /> : <ArrowUpRight size={16} />}
+    </Link>
+  );
+}
 
 function ChapterList({ chapters, completed, busy, toggle }) {
   return (
     <ol className="chapter-list" start={0} aria-label="필기 챕터">
-      {chapters.map(({ id, number, title, href }) => {
+      {chapters.map((chapter) => {
+        const { id, number, title, href } = chapter;
         const done = completed.has(id);
         const label = <><span className="chapter-number">{number}</span> <strong>{title}</strong></>;
         const action = done ? '학습 완료 취소' : '학습 완료';
@@ -28,10 +48,7 @@ function ChapterList({ chapters, completed, busy, toggle }) {
           <li key={id} id={id} className={href ? 'chapter-row available' : 'chapter-row'}>
             {href ? (
               <>
-                <Link className="chapter-name" href={href}>
-                  {label}
-                  <ChevronRight size={18} aria-hidden="true" />
-                </Link>
+                <ResourceLink chapter className="chapter-name" resource={chapter}>{label}</ResourceLink>
                 <button
                   type="button"
                   className="chapter-check"
@@ -163,11 +180,10 @@ export default function CourseOutline({ track, progress }) {
                   </ul>
                   <div className="session-resources">
                     {session.resources.map((resource) => (
-                      <Link key={resource.id} href={resource.href}>
-                        <FileText size={15} />
+                      <ResourceLink key={resource.id} resource={resource}>
+                        {resource.type === 'download' ? <Presentation size={15} /> : <FileText size={15} />}
                         {resource.title}
-                        <ArrowUpRight size={14} />
-                      </Link>
+                      </ResourceLink>
                     ))}
                   </div>
 
@@ -198,11 +214,10 @@ export default function CourseOutline({ track, progress }) {
                 {section.resources.length ? (
                   <div className="resource-list">
                     {section.resources.map((resource) => (
-                      <Link href={resource.href} className="resource-row" key={resource.id}>
-                        <FileText size={18} />
+                      <ResourceLink resource={resource} className="resource-row" key={resource.id}>
+                        {resource.type === 'download' ? <Presentation size={18} /> : <FileText size={18} />}
                         <strong>{resource.title}</strong>
-                        <ArrowUpRight size={17} />
-                      </Link>
+                      </ResourceLink>
                     ))}
                   </div>
                 ) : (

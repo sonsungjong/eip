@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict';
+import { statSync } from 'node:fs';
 import test from 'node:test';
+import { practicalTrack } from '../src/lib/curriculum.js';
 import { getWrittenChapter, getWrittenCourse } from '../src/lib/written.js';
 
 test('written chapters have their own order and progress keys', () => {
@@ -8,6 +10,19 @@ test('written chapters have their own order and progress keys', () => {
     ['00 OT', '01 요구사항 확인', '02 화면 설계']);
   const ids = [...chapters, ...sessions].map(item => item.id);
   assert.equal(new Set(ids).size, ids.length);
+});
+
+test('written OT and practical day one use the same PowerPoint download', () => {
+  const [written] = getWrittenCourse().chapters;
+  const [practical] = practicalTrack.sessions[0].resources;
+  assert.equal(written.type, 'download');
+  assert.equal(practical.type, 'download');
+  assert.equal(practical.filename, written.filename);
+  assert.equal(practical.href, written.href);
+  assert.equal(written.href, `/api/downloads/${encodeURIComponent(written.filename)}`);
+  assert.match(written.filename, /\.pptx$/);
+  assert.ok(statSync(`downloads/${written.filename}`).size > 0);
+  assert.equal(getWrittenChapter('00'), null);
 });
 
 test('published chapters open from both curriculum and subject lists', () => {
@@ -19,7 +34,7 @@ test('published chapters open from both curriculum and subject lists', () => {
     const note = getWrittenChapter(chapter.number);
     const matches = notes.filter(item => item.id === chapter.id);
     if (chapter.href) {
-      assert.ok(note.content.trim());
+      if (chapter.type !== 'download') assert.ok(note.content.trim());
       assert.deepEqual(matches, [chapter]);
     } else {
       assert.equal(note, null);
